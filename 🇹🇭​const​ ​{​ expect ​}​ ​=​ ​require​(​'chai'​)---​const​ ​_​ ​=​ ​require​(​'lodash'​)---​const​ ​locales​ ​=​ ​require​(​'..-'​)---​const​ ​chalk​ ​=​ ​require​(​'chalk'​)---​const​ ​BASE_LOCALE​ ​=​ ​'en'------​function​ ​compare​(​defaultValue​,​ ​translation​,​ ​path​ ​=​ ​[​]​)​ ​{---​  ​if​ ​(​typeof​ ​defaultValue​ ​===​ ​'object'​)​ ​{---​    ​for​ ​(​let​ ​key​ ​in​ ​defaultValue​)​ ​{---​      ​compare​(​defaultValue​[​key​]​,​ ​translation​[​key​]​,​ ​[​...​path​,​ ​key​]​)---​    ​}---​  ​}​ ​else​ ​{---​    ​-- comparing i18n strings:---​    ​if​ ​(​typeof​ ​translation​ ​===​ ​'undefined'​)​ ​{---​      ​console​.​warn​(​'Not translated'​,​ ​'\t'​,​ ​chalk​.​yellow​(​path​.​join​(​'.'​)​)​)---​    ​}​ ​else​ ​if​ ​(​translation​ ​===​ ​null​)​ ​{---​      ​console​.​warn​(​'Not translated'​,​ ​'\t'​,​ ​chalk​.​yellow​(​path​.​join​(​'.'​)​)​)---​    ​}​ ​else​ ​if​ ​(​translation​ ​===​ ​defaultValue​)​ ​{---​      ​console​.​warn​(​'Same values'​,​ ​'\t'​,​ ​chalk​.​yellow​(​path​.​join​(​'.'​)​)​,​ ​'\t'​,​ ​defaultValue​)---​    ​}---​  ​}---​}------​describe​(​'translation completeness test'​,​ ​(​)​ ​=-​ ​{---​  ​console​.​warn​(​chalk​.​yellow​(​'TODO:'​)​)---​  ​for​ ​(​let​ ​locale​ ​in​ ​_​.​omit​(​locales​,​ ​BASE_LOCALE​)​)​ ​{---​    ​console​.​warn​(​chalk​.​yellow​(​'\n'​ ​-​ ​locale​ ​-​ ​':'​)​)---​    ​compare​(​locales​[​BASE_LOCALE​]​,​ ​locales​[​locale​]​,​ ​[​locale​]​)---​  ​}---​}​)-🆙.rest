@@ -1,0 +1,62 @@
+Welcome to the ------- wiki!
+``การใช้งาน
+{{TemplateBox
+ |1 =
+ |1d =
+ |1d-td =
+ |1type =
+ |1def =
+ |1stat =
+ |useTemplateData =
+ |name =
+ |desc =
+ |namespace =
+ |usergroup =
+ |placement =
+ |usage-notes =
+ |type =
+ | {{TemplateBox | 1 = |1d = |1d-td = |1type = |1def = |1stat = |useTemplateData = |name = |desc = |namespace = |usergroup = |placement = |usage-notes = |type = | ตัวอย่าง =
+ |example-value =
+ |i18n-method =
+ |i18n-desc =
+ |i18n-mediawiki-msg =
+ |i18n-subpage =
+ |i18n-data-file =
+ | ดูเพิ่มเติม =
+ |setscats =
+ |print =
+ |ชวเลข =
+ |relieson =
+ |mustbesubst =
+ |docsub-page =
+}} 
+ ​const​ ​{​ expect ​}​ ​=​ ​require​(​'chai'​) 
+ ​const​ ​_​ ​=​ ​require​(​'lodash'​) 
+ ​const​ ​locales​ ​=​ ​require​(​'../'​) 
+ ​const​ ​chalk​ ​=​ ​require​(​'chalk'​) 
+ ​const​ ​BASE_LOCALE​ ​=​ ​'en' 
+  
+ ​function​ ​compare​(​defaultValue​,​ ​translation​,​ ​path​ ​=​ ​[​]​)​ ​{ 
+ ​  ​if​ ​(​typeof​ ​defaultValue​ ​===​ ​'object'​)​ ​{ 
+ ​    ​for​ ​(​let​ ​key​ ​in​ ​defaultValue​)​ ​{ 
+ ​      ​compare​(​defaultValue​[​key​]​,​ ​translation​[​key​]​,​ ​[​...​path​,​ ​key​]​) 
+ ​    ​} 
+ ​  ​}​ ​else​ ​{ 
+ ​    ​// comparing i18n strings: 
+ ​    ​if​ ​(​typeof​ ​translation​ ​===​ ​'undefined'​)​ ​{ 
+ ​      ​console​.​warn​(​'Not translated'​,​ ​'\t'​,​ ​chalk​.​yellow​(​path​.​join​(​'.'​)​)​) 
+ ​    ​}​ ​else​ ​if​ ​(​translation​ ​===​ ​null​)​ ​{ 
+ ​      ​console​.​warn​(​'Not translated'​,​ ​'\t'​,​ ​chalk​.​yellow​(​path​.​join​(​'.'​)​)​) 
+ ​    ​}​ ​else​ ​if​ ​(​translation​ ​===​ ​defaultValue​)​ ​{ 
+ ​      ​console​.​warn​(​'Same values'​,​ ​'\t'​,​ ​chalk​.​yellow​(​path​.​join​(​'.'​)​)​,​ ​'\t'​,​ ​defaultValue​) 
+ ​    ​} 
+ ​  ​} 
+ ​} 
+  
+ ​describe​(​'translation completeness test'​,​ ​(​)​ ​=>​ ​{ 
+ ​  ​console​.​warn​(​chalk​.​yellow​(​'TODO:'​)​) 
+ ​  ​for​ ​(​let​ ​locale​ ​in​ ​_​.​omit​(​locales​,​ ​BASE_LOCALE​)​)​ ​{ 
+ ​    ​console​.​warn​(​chalk​.​yellow​(​'\n'​ ​+​ ​locale​ ​+​ ​':'​)​) 
+ ​    ​compare​(​locales​[​BASE_LOCALE​]​,​ ​locales​[​locale​]​,​ ​[​locale​]​) 
+ ​  ​} 
+ ​}​)
